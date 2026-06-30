@@ -231,30 +231,151 @@ animation: fadeInUp 0.5s ease forwards;
 100% { opacity: 1; transform: translateY(0); }
 }
 
-.candles {
-display: flex; justify-content: center; align-items: flex-end; gap: 5px; margin: 8px 0 6px; height: 36px;
+/* Birthday Cake */
+.cake-wrapper {
+margin: 10px 0 8px;
+display: flex;
+flex-direction: column;
+align-items: center;
 }
 
-.candle {
-width: 14px; border-radius: 7px 7px 3px 3px; position: relative;
+.cake-candles-row {
+display: flex;
+justify-content: center;
+align-items: flex-end;
+gap: 8px;
+margin-bottom: -4px;
+z-index: 2;
+position: relative;
 }
-.candle::before {
+
+.cake-candle {
+width: 10px;
+border-radius: 5px 5px 2px 2px;
+position: relative;
+}
+.cake-candle::before {
 content: '';
-position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
-width: 6px; height: 12px;
+position: absolute;
+top: -8px; left: 50%; transform: translateX(-50%);
+width: 5px; height: 10px;
 background: radial-gradient(circle, #ffdd44 20%, #ff8800 70%, transparent);
 border-radius: 50%;
 animation: flame 0.4s ease-in-out infinite alternate;
 }
-.candle:nth-child(1) { height: 26px; background: linear-gradient(to top, #ff6f91, #ffb3c6); }
-.candle:nth-child(2) { height: 30px; background: linear-gradient(to top, #e91e63, #ff6f91); }
-.candle:nth-child(3) { height: 34px; background: linear-gradient(to top, #d81b60, #e91e63); }
-.candle:nth-child(4) { height: 30px; background: linear-gradient(to top, #e91e63, #ff6f91); }
-.candle:nth-child(5) { height: 26px; background: linear-gradient(to top, #ff6f91, #ffb3c6); }
-.candle:nth-child(2)::before { animation-delay: 0.1s; }
-.candle:nth-child(3)::before { animation-delay: 0.2s; }
-.candle:nth-child(4)::before { animation-delay: 0.15s; }
-.candle:nth-child(5)::before { animation-delay: 0.25s; }
+.cake-candle:nth-child(1) { height: 20px; background: linear-gradient(to top, #ff6f91, #ffb3c6); }
+.cake-candle:nth-child(2) { height: 24px; background: linear-gradient(to top, #e91e63, #ff6f91); }
+.cake-candle:nth-child(3) { height: 28px; background: linear-gradient(to top, #ce93d8, #e1bee7); }
+.cake-candle:nth-child(4) { height: 24px; background: linear-gradient(to top, #fdd835, #fff176); }
+.cake-candle:nth-child(5) { height: 20px; background: linear-gradient(to top, #ff6f91, #ffb3c6); }
+.cake-candle:nth-child(2)::before { animation-delay: 0.08s; }
+.cake-candle:nth-child(3)::before { animation-delay: 0.16s; }
+.cake-candle:nth-child(4)::before { animation-delay: 0.1s; }
+.cake-candle:nth-child(5)::before { animation-delay: 0.2s; }
+
+.cake-frosting {
+width: 110px;
+height: 8px;
+background: linear-gradient(to bottom, #fff8e1, #ffecb3);
+border-radius: 4px 4px 0 0;
+position: relative;
+}
+.cake-frosting::before {
+content: '';
+position: absolute;
+top: -3px; left: -3px; right: -3px;
+height: 6px;
+background: radial-gradient(ellipse at center, #fff8e1, #ffecb3);
+border-radius: 50%;
+}
+
+.cake-top-layer {
+width: 110px;
+height: 25px;
+background: linear-gradient(to bottom, #fce4ec, #f8bbd0);
+border-radius: 3px;
+position: relative;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.cake-top-layer::after {
+content: '❤';
+font-size: 11px;
+color: #e91e63;
+}
+.cake-top-layer .stripe {
+position: absolute;
+top: 5px; left: 10%; right: 10%;
+height: 3px;
+background: linear-gradient(to right, #fdd835, #ff6f91, #ce93d8);
+border-radius: 2px;
+opacity: 0.5;
+}
+.cake-top-layer .stripe2 {
+position: absolute;
+bottom: 5px; left: 15%; right: 15%;
+height: 2px;
+background: linear-gradient(to right, #ce93d8, #fdd835);
+border-radius: 2px;
+opacity: 0.4;
+}
+
+.cake-bottom-layer {
+width: 130px;
+height: 32px;
+background: linear-gradient(to bottom, #fce4ec, #f48fb1);
+border-radius: 3px;
+position: relative;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.cake-bottom-layer .stripe {
+position: absolute;
+top: 6px; left: 10%; right: 10%;
+height: 3px;
+background: linear-gradient(to right, #ff6f91, #fdd835, #ce93d8, #4dd0e1);
+border-radius: 2px;
+opacity: 0.5;
+}
+.cake-bottom-layer .stripe2 {
+position: absolute;
+bottom: 6px; left: 12%; right: 12%;
+height: 2px;
+background: linear-gradient(to right, #ce93d8, #ff6f91, #fdd835);
+border-radius: 2px;
+opacity: 0.4;
+}
+
+.cake-plate {
+width: 150px;
+height: 10px;
+background: linear-gradient(to bottom, #f8bbd0, #f48fb1);
+border-radius: 0 0 50% 50% / 0 0 100% 100%;
+box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.cream-dollop {
+position: absolute;
+width: 10px; height: 8px;
+background: #fff8e1;
+border-radius: 50%;
+top: -4px;
+}
+.cream-dollop:nth-child(1) { left: 15%; }
+.cream-dollop:nth-child(2) { left: 45%; width: 12px; height: 10px; top: -5px; }
+.cream-dollop:nth-child(3) { right: 15%; }
+
+.cherry {
+position: absolute;
+top: -8px;
+width: 8px; height: 8px;
+background: radial-gradient(circle at 30% 30%, #ff6f91, #e91e63);
+border-radius: 50%;
+}
+.cherry:nth-child(1) { left: 25%; }
+.cherry:nth-child(2) { right: 25%; }
 
 @keyframes flame {
 0% { transform: translateX(-50%) scale(1); opacity: 1; }
@@ -420,12 +541,36 @@ Happy Birthday<br>
 <span>I love you, Amma. ❤️</span>
 </div>
 
-<div class="candles">
-<div class="candle"></div>
-<div class="candle"></div>
-<div class="candle"></div>
-<div class="candle"></div>
-<div class="candle"></div>
+<div class="cake-wrapper">
+
+<div class="cake-candles-row">
+<div class="cake-candle"></div>
+<div class="cake-candle"></div>
+<div class="cake-candle"></div>
+<div class="cake-candle"></div>
+<div class="cake-candle"></div>
+</div>
+
+<div class="cake-frosting">
+<div class="cream-dollop"></div>
+<div class="cream-dollop"></div>
+<div class="cream-dollop"></div>
+</div>
+
+<div class="cake-top-layer">
+<div class="stripe"></div>
+<div class="stripe2"></div>
+<div class="cherry"></div>
+<div class="cherry"></div>
+</div>
+
+<div class="cake-bottom-layer">
+<div class="stripe"></div>
+<div class="stripe2"></div>
+</div>
+
+<div class="cake-plate"></div>
+
 </div>
 
 <div class="words">
